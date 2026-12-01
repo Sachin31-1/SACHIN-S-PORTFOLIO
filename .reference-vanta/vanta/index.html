@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VANTA — Model 03 Nocturne</title>
+<meta name="description" content="VANTA Model 03 Nocturne. Hand-built, hydrogen-fed, unrepentant. Allocation 001–150 now open.">
+<meta name="theme-color" content="#000000">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=Instrument+Serif:ital@1&display=swap">
+
+<link rel="stylesheet" href="/preset-sites/vanta/assets/vendor/lenis.css">
+<link rel="stylesheet" href="/preset-sites/vanta/style.css">
+<script>document.documentElement.className = document.documentElement.className.replace('no-js','js');</script>
+</head>
+<body>
+
+<!-- ══════════ PRELOADER ══════════ -->
+<div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Loading VANTA">
+  <div class="pre-inner">
+    <div class="pre-meta">
+      <span class="pre-mark">VANTA</span>
+      <span class="pre-tag">MODEL 03 — NOCTURNE</span>
+    </div>
+    <div class="pre-num"><span id="preCount">0</span><i>%</i></div>
+    <div class="pre-rail"><span class="pre-fill" id="preFill"></span><span class="pre-sweep"></span></div>
+    <p class="pre-status" id="preStatus">CALIBRATING STUDIO LIGHTS</p>
+  </div>
+  <div class="pre-shutter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</div>
+
+<!-- ══════════ CURSOR ══════════ -->
+<div class="cursor" aria-hidden="true">
+  <div class="cursor-ring" id="cursorRing"><span class="cursor-label" id="cursorLabel"></span></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+</div>
+
+<!-- ══════════ HUD ══════════ -->
+<div class="hud" aria-hidden="true">
+  <div class="hud-progress"><span class="hud-progress-fill" id="hudProgress"></span></div>
+  <span class="hud-edge hud-edge--l">VANTA MOTORWERKE — EST. 1968 / RESTORED 2026</span>
+  <span class="hud-edge hud-edge--r">SCROLL TO UNVEIL</span>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="#top" data-cursor="TOP" aria-label="VANTA — back to top">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M2 4 L12 21 L22 4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M7.4 4 L12 12 L16.6 4" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/>
+    </svg>
+    <span class="brand-word">VANTA</span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="#specs" data-cursor="VIEW">Spec</a>
+    <a href="#drive" data-cursor="VIEW">Drive</a>
+    <a href="#gallery" data-cursor="VIEW">Detail</a>
+    <a href="#config" data-cursor="VIEW">Finish</a>
+    <a class="topnav-cta" href="#reserve" data-cursor="HOLD">Reserve</a>
+  </nav>
+</header>
+
+<button class="idle" id="idleToggle" type="button" aria-pressed="true" data-cursor="TOGGLE">
+  <span class="idle-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="idle-text">MOTOR IDLE <b id="idleState">ON</b></span>
+</button>
+
+<main id="top">
+
+  <!-- ══════════ 01 · SHEET REVEAL ══════════ -->
+  <section class="reveal" id="reveal" aria-labelledby="revealTitle">
+    <div class="reveal-stage" id="revealStage">
+      <div class="stage-media" data-media="reveal">
+        <img data-draftly-asset-id="hero-image" data-draftly-default-src="https://www.draftly.space/preset-sites/vanta/assets/img/vanta-hero.jpg" class="stage-plate stage-plate--under" src="/preset-sites/vanta/assets/img/vanta-hero.jpg" alt="Matte black VANTA fastback revealed in a blacked-out studio, red tail lights lit.">
+        <img data-draftly-asset-id="img-1" data-draftly-default-src="https://www.draftly.space/preset-sites/vanta/assets/img/vanta-veiled.jpg" class="stage-plate stage-plate--veil" id="veilPlate" src="/preset-sites/vanta/assets/img/vanta-veiled.jpg" alt="The car beneath a silk dust sheet, lit by two crossing light bars.">
+        <video data-draftly-asset-id="hero-video" data-draftly-default-src="https://www.draftly.space/preset-sites/vanta/assets/video/vanta-reveal.mp4" class="stage-video" id="revealVideo" playsinline muted preload="metadata"
+               data-src="/preset-sites/vanta/assets/video/vanta-reveal.mp4"
+               poster="/preset-sites/vanta/assets/img/vanta-veiled.jpg" tabindex="-1" aria-hidden="true"></video>
+        <div class="stage-bars" aria-hidden="true"><i></i><i></i></div>
+        <div class="stage-vig" aria-hidden="true"></div>
+      </div>
+
+      <div class="reveal-copy">
+        <p class="kicker" data-anim="kicker"><i class="dot"></i>STUDIO 07 — SHEET LIFT 00:00:04</p>
+        <h1 class="display display--hero" id="revealTitle">
+          <span class="line" data-split>REDISCOVER</span>
+          <span class="line line--mix" data-split><em>the</em> CLASSICS</span>
+        </h1>
+        <p class="lede" data-anim="lede">Nine hundred kilos of hand-formed aluminium. One engine we refuse to explain. The Model 03 does not ask to be liked.</p>
+      </div>
+
+      <ul class="edge-stats" aria-hidden="true">
+        <li class="edge-stat edge-stat--tl"><b>30<span>X</span></b><span>STIFFER MONOCOQUE</span></li>
+        <li class="edge-stat edge-stat--tr"><b>001<span>/150</span></b><span>ALLOCATION</span></li>
+        <li class="edge-stat edge-stat--bl"><b>Ø</b><span>DRIVER AIDS</span></li>
+      </ul>
+
+      <div class="reveal-trio" aria-hidden="true">
+        <span>UNBREAKABLE</span><span>UNSTOPPABLE</span><span>UNRIVALED</span>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true"><span>SCROLL</span><i></i></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 02 · SPEC STRIP ══════════ -->
+  <section class="specs" id="specs" aria-labelledby="specsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><i class="dot"></i>02 — HOMOLOGATION</p>
+        <h2 class="sec-title" id="specsTitle">Numbers we<br><em>never</em> rounded.</h2>
+        <p class="sec-note">Measured at Bonneville, 14&nbsp;°C, tyres at 2.1&nbsp;bar. No launch mode. No excuses.</p>
+      </div>
+      <ol class="spec-row">
+        <li class="spec">
+          <span class="spec-idx">01</span>
+          <b class="spec-fig"><span class="count" data-count="1020" data-dec="0">0</span></b>
+          <span class="spec-unit">BHP</span>
+          <span class="spec-label">Twin-charged 4.4 flat-crank</span>
+        </li>
+        <li class="spec">
+          <span class="spec-idx">02</span>
+          <b class="spec-fig"><span class="count" data-count="/preset-sites/vanta/2.6" data-dec="1">0</span><i>s</i></b>
+          <span class="spec-unit">0–60 MPH</span>
+          <span class="spec-label">Rolling start, one occupant</span>
+        </li>
+        <li class="spec">
+          <span class="spec-idx">03</span>
+          <b class="spec-fig"><span class="count" data-count="214" data-dec="0">0</span></b>
+          <span class="spec-unit">MPH V-MAX</span>
+          <span class="spec-label">Derestricted, salt-verified</span>
+        </li>
+        <li class="spec">
+          <span class="spec-idx">04</span>
+          <b class="spec-fig"><span class="count" data-count="996" data-dec="0">0</span></b>
+          <span class="spec-unit">LB-FT</span>
+          <span class="spec-label">Plateaued from 2 100 rpm</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ══════════ 03 · DESERT DRIVE ══════════ -->
+  <section class="drive" id="drive" aria-labelledby="driveTitle">
+    <div class="drive-stage" id="driveStage">
+      <div class="stage-media" data-media="drive">
+        <img data-draftly-asset-id="img-2" data-draftly-default-src="https://www.draftly.space/preset-sites/vanta/assets/img/vanta-desert.jpg" class="stage-plate" id="drivePlate" src="/preset-sites/vanta/assets/img/vanta-desert.jpg" alt="The VANTA tearing across a moonlit salt flat, throwing a wall of dust.">
+        <video data-draftly-asset-id="video-1" data-draftly-default-src="https://www.draftly.space/preset-sites/vanta/assets/video/vanta-drive.mp4" class="stage-video" id="driveVideo" playsinline muted preload="metadata"
+               data-src="/preset-sites/vanta/assets/video/vanta-drive.mp4"
+               poster="/preset-sites/vanta/assets/img/vanta-desert.jpg" tabindex="-1" aria-hidden="true"></video>
+      </div>
+
+      <!-- giant wordmark, occluded by the car plate above it -->
+      <h2 class="drive-word" id="driveWord" aria-hidden="true"><span>VANTA</span></h2>
+      <canvas class="drive-occluder" id="driveOccluder" aria-hidden="true"></canvas>
+      <h2 class="sr-only" id="driveTitle">VANTA on the salt flats</h2>
+      <div class="stage-vig stage-vig--soft" aria-hidden="true"></div>
+
+      <div class="drive-cards" id="driveCards">
+        <article class="gcard">
+          <p class="gcard-k">ACCELERATION</p>
+          <b class="gcard-fig">0–60</b>
+          <p class="gcard-sub">2.6 seconds. Repeatably. On a surface that gives nothing back.</p>
+        </article>
+        <article class="gcard">
+          <p class="gcard-k">RANGE</p>
+          <b class="gcard-fig">500</b>
+          <p class="gcard-sub">Miles between fills. Hydrogen, compressed to 700 bar.</p>
+        </article>
+        <article class="gcard">
+          <p class="gcard-k">REDLINE</p>
+          <b class="gcard-fig">+10<i>K</i></b>
+          <p class="gcard-sub">RPM. Titanium rods. A noise you will feel in your sternum.</p>
+        </article>
+      </div>
+
+      <p class="drive-caption" aria-hidden="true">BONNEVILLE — 03:14 — AMBIENT 9&nbsp;°C</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 04 · DETAIL GALLERY ══════════ -->
+  <section class="gallery" id="gallery" aria-labelledby="galleryTitle">
+    <div class="gallery-pin" id="galleryPin">
+      <div class="gallery-head">
+        <p class="kicker"><i class="dot"></i>04 — DETAIL</p>
+        <h2 class="sec-title sec-title--sm" id="galleryTitle">Every part<br><em>you</em> will touch.</h2>
+      </div>
+      <div class="gallery-track" id="galleryTrack">
+        <figure class="slab">
+          <span class="slab-idx">01</span>
+          <div class="slab-img"><img data-draftly-asset-id="img-3" data-draftly-default-src="https://www.draftly.space/preset-sites/vanta/assets/img/vanta-wheel.jpg" src="/preset-sites/vanta/assets/img/vanta-wheel.jpg" alt="Macro of a forged bronze wheel over a carbon-ceramic brake disc." loading="lazy"></div>
+          <figcaption><b>FORGED BRONZE 20″</b><span>Carbon-ceramic, 410 mm. Cross-drilled by hand, then measured twice.</span></figcaption>
+        </figure>
+        <figure class="slab">
+          <span class="slab-idx">02</span>
+          <div class="slab-img"><img data-draftly-asset-id="img-4" data-draftly-default-src="https://www.draftly.space/preset-sites/vanta/assets/img/vanta-cabin.jpg" src="/preset-sites/vanta/assets/img/vanta-cabin.jpg" alt="Night interior with tan leather and glowing amber gauges, rain on the glass." loading="lazy"></div>
+          <figcaption><b>SADDLE-TAN CABIN</b><span>Four analogue dials, amber-lit. One switch you are told never to use.</span></figcaption>
+        </figure>
+        <figure class="slab">
+          <span class="slab-idx">03</span>
+          <div class="slab-img"><img data-draftly-asset-id="img-5" data-draftly-default-src="https://www.draftly.space/preset-sites/vanta/assets/img/vanta-hero.jpg" src="/preset-sites/vanta/assets/img/vanta-hero.jpg" alt="Three-quarter rear of the matte black fastback under raking studio light." loading="lazy"></div>
+          <figcaption><b>OBSIDIAN BODY</b><span>Aluminium over a bonded tub. Seven coats, none of them glossy.</span></figcaption>
+        </figure>
+        <figure class="slab">
+          <span class="slab-idx">04</span>
+          <div class="slab-img"><img data-draftly-asset-id="img-6" data-draftly-default-src="https://www.draftly.space/preset-sites/vanta/assets/img/vanta-silhouette.jpg" src="/preset-sites/vanta/assets/img/vanta-silhouette.jpg" alt="Rear silhouette cresting a ridge at night with only the tail lights lit." loading="lazy"></div>
+          <figcaption><b>NOCTURNE SIGNATURE</b><span>The only part of it most people will ever see.</span></figcaption>
+        </figure>
+      </div>
+      <div class="gallery-rail" aria-hidden="true"><span id="galleryRailFill"></span></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 05 · FINISH CONFIGURATOR ══════════ -->
+  <section class="config" id="config" aria-labelledby="configTitle">
+    <div class="wrap config-wrap">
+      <div class="config-head">
+        <p class="kicker"><i class="dot"></i>05 — FINISH</p>
+        <h2 class="sec-title sec-title--sm" id="configTitle">Choose the<br><em>one</em> you keep.</h2>
+        <p class="sec-note">Four finishes leave the shop. Two of them are matte. None of them are optional extras.</p>
+      </div>
+
+      <div class="config-stage">
+        <div class="config-view" id="configView" aria-live="polite">
+          <img data-draftly-asset-id="img-7" data-draftly-default-src="https://www.draftly.space/preset-sites/vanta/assets/img/vanta-hero.jpg" class="config-img is-live" src="/preset-sites/vanta/assets/img/vanta-hero.jpg" alt="VANTA Model 03 in Obsidian Matte." id="configBase">
+        </div>
+        <div class="config-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p class="config-code" id="configCode">VNT-03 / OBS-MT</p>
+      </div>
+
+      <div class="config-panel">
+        <div class="swatches" role="group" aria-label="Choose a finish">
+          <button class="sw is-active" type="button" data-cursor="APPLY"
+                  data-img="/preset-sites/vanta/assets/img/vanta-hero.jpg"
+                  data-grade="saturate(.72) contrast(1.08) brightness(1)"
+                  data-accent="#FF4D14" data-code="VNT-03 / OBS-MT"
+                  data-name="Obsidian Matte" data-desc="Seven coats of un-lacquered black. It eats the light in the room and gives nothing back."
+                  data-stat-a="18 kg" data-stat-b="Standard"
+                  data-alt="VANTA Model 03 in Obsidian Matte, three-quarter rear.">
+            <span class="sw-chip" style="--chip:linear-gradient(140deg,#26262a,#050506)"></span>
+            <span class="sw-name">Obsidian Matte</span>
+          </button>
+          <button class="sw" type="button" data-cursor="APPLY"
+                  data-img="/preset-sites/vanta/assets/img/vanta-hero.jpg"
+                  data-grade="sepia(.5) saturate(1.9) hue-rotate(-16deg) contrast(1.12) brightness(1.02)"
+                  data-accent="#FF4D14" data-code="VNT-03 / EMB-FL"
+                  data-name="Ember Flare" data-desc="A candy over copper flake. In daylight it is brown. At night it is on fire."
+                  data-stat-a="21 kg" data-stat-b="+ £14 500"
+                  data-alt="VANTA Model 03 in Ember Flare, three-quarter rear.">
+            <span class="sw-chip" style="--chip:linear-gradient(140deg,#ff7a3c,#6d1c05)"></span>
+            <span class="sw-name">Ember Flare</span>
+          </button>
+          <button class="sw" type="button" data-cursor="APPLY"
+                  data-img="/preset-sites/vanta/assets/img/vanta-wheel.jpg"
+                  data-grade="saturate(1.15) contrast(1.05) brightness(1.02)"
+                  data-accent="#C98A4B" data-code="VNT-03 / BRZ-FG"
+                  data-name="Bronze Forge" data-desc="Body in graphite, everything that rotates in raw forged bronze. Twenty-two hours of polishing per corner."
+                  data-stat-a="16 kg" data-stat-b="+ £22 000"
+                  data-alt="VANTA Bronze Forge wheel package, carbon-ceramic disc behind a forged bronze rim.">
+            <span class="sw-chip" style="--chip:linear-gradient(140deg,#e2ab6b,#4a3115)"></span>
+            <span class="sw-name">Bronze Forge</span>
+          </button>
+          <button class="sw" type="button" data-cursor="APPLY"
+                  data-img="/preset-sites/vanta/assets/img/vanta-silhouette.jpg"
+                  data-grade="saturate(.9) contrast(1.15) brightness(1.05)"
+                  data-accent="#5FA8FF" data-code="VNT-03 / NOC-BO"
+                  data-name="Nocturne Blackout" data-desc="No badges. No brightwork. Tail lights and nothing else — the way the car was drawn."
+                  data-stat-a="14 kg" data-stat-b="Allocation only"
+                  data-alt="VANTA Model 03 in Nocturne Blackout, cresting a ridge at night.">
+            <span class="sw-chip" style="--chip:linear-gradient(140deg,#1b2a3d,#000)"></span>
+            <span class="sw-name">Nocturne Blackout</span>
+          </button>
+        </div>
+
+        <div class="config-readout">
+          <h3 class="config-name" id="configName">Obsidian Matte</h3>
+          <p class="config-desc" id="configDesc">Seven coats of un-lacquered black. It eats the light in the room and gives nothing back.</p>
+          <dl class="config-meta">
+            <div><dt>Paint mass</dt><dd id="configStatA">18 kg</dd></div>
+            <div><dt>Premium</dt><dd id="configStatB">Standard</dd></div>
+            <div><dt>Lead time</dt><dd>11 months</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 06 · UNBREAKABLE OUTRO ══════════ -->
+  <section class="outro" id="outro" aria-labelledby="outroTitle">
+    <div class="outro-pin" id="outroPin">
+      <div class="outro-bg" id="outroBg">
+        <img data-draftly-asset-id="img-8" data-draftly-default-src="https://www.draftly.space/preset-sites/vanta/assets/img/vanta-silhouette.jpg" src="/preset-sites/vanta/assets/img/vanta-silhouette.jpg" alt="" aria-hidden="true">
+      </div>
+      <div class="stage-vig" aria-hidden="true"></div>
+      <p class="outro-kicker" aria-hidden="true">SO FAR — NOTHING HAS</p>
+      <h2 class="outro-word" id="outroTitle"><span class="sr-only">Unbreakable</span><span class="outro-letters" id="outroLetters" aria-hidden="true">UNBREAKABLE</span></h2>
+      <p class="outro-sub">Two hundred thousand test miles. Salt, gravel, one volcano.<br>We have not yet found the end of it.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 07 · RESERVE ══════════ -->
+  <section class="reserve" id="reserve" aria-labelledby="reserveTitle">
+    <div class="wrap reserve-wrap">
+      <p class="kicker"><i class="dot"></i>07 — ALLOCATION</p>
+      <h2 class="sec-title" id="reserveTitle">One hundred and fifty.<br><em>Then</em> the tooling burns.</h2>
+      <p class="sec-note">A refundable deposit of £25 000 holds a build slot and a colour. Deliveries open Q3 2027 from the Nevada shop.</p>
+      <a class="bigcta" href="#reserve" data-cursor="HOLD">
+        <span class="bigcta-l">RESERVE&nbsp;YOURS</span>
+        <span class="bigcta-a" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+        </span>
+      </a>
+      <ul class="reserve-meta">
+        <li><b>REMAINING</b><span>112 of 150</span></li>
+        <li><b>DEPOSIT</b><span>£25 000, refundable</span></li>
+        <li><b>BUILD</b><span>Nevada, 11 months</span></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>UNBREAKABLE <i>◆</i> UNSTOPPABLE <i>◆</i> UNRIVALED <i>◆</i> VANTA MODEL 03 NOCTURNE <i>◆</i> </span>
+      <span>UNBREAKABLE <i>◆</i> UNSTOPPABLE <i>◆</i> UNRIVALED <i>◆</i> VANTA MODEL 03 NOCTURNE <i>◆</i> </span>
+    </div>
+  </div>
+  <div class="wrap foot-grid">
+    <div class="foot-col">
+      <p class="foot-mark">VANTA</p>
+      <p class="foot-fine">Motorwerke, Building 07, Wendover NV. Hand-built to order since 1968.</p>
+    </div>
+    <nav class="foot-col" aria-label="Footer">
+      <p class="foot-h">Model</p>
+      <a href="#specs" data-cursor="VIEW">Homologation</a>
+      <a href="#drive" data-cursor="VIEW">Salt programme</a>
+      <a href="#config" data-cursor="VIEW">Finishes</a>
+    </nav>
+    <div class="foot-col">
+      <p class="foot-h">Contact</p>
+      <a href="#reserve" data-cursor="HOLD">allocation@vanta.example</a>
+      <a href="#reserve" data-cursor="HOLD">+1 775 000 0003</a>
+    </div>
+    <div class="foot-col foot-col--end">
+      <p class="foot-h">Legal</p>
+      <p class="foot-fine">Figures are manufacturer estimates for a car that does not have a warranty. Fictional brand, built for a scroll-craft showcase.</p>
+      <p class="foot-fine foot-fine--dim">© 2026 VANTA MOTORWERKE</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/preset-sites/vanta/assets/vendor/gsap.min.js"></script>
+<script src="/preset-sites/vanta/assets/vendor/ScrollTrigger.min.js"></script>
+<script src="/preset-sites/vanta/assets/vendor/ScrollToPlugin.min.js"></script>
+<script src="/preset-sites/vanta/assets/vendor/CustomEase.min.js"></script>
+<script src="/preset-sites/vanta/assets/vendor/lenis.min.js"></script>
+<script src="/preset-sites/vanta/assets/vendor/split-type.min.js"></script>
+<script src="/preset-sites/vanta/script.js"></script>
+</body>
+</html>

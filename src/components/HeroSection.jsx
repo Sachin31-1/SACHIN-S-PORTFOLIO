@@ -63,11 +63,11 @@ export default function HeroSection() {
     <section
       id="hero-section"
       onMouseMove={handleMouseMove}
-      className="relative w-full min-h-[90vh] -mt-[16vh] flex flex-col justify-between pt-20 sm:pt-24 md:pt-28 pb-8 sm:pb-12 px-6 md:px-12 lg:px-16 overflow-hidden bg-transparent select-none"
+      className="relative w-full min-h-[92vh] md:min-h-screen flex flex-col justify-between pt-20 sm:pt-24 md:pt-28 pb-8 sm:pb-12 px-5 sm:px-6 md:px-10 lg:px-16 overflow-x-clip bg-transparent select-none"
     >
       {/* 1. Large Bold Typography: "SACHIN" in the background */}
       <div
-        className="absolute top-[12%] sm:top-[14%] md:top-[16%] left-0 w-full flex justify-center items-center pointer-events-none select-none z-0"
+        className="absolute top-[8%] sm:top-[10%] md:top-[14%] left-0 w-full flex justify-center items-center pointer-events-none select-none z-0"
         style={{
           transform: `translate3d(${mousePos.x * 16}px, ${mousePos.y * 10}px, 0)`,
           transition: 'transform 0.15s ease-out',
@@ -83,13 +83,8 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* 3D Decorative Orbit Ring with 4-Point Star Sparkle around Sachin */}
-      <div className="absolute top-[32%] sm:top-[30%] left-1/2 -translate-x-[45%] -translate-y-1/2 w-[340px] sm:w-[480px] md:w-[620px] lg:w-[740px] h-[180px] sm:h-[240px] md:h-[290px] pointer-events-none z-[5]">
-        <HeroOrbitCanvas mousePos={mousePos} />
-      </div>
-
       {/* 2. Main Content Grid: Left Info | Center Portrait | Right Socials */}
-      <div className="relative z-10 w-full max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-end my-auto pt-8 md:pt-14">
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 items-end my-auto pt-4 md:pt-10">
         
         {/* Left Column: Headline, Bio & CTA Button */}
         <motion.div
@@ -149,24 +144,31 @@ export default function HeroSection() {
 
         {/* Center Column: Portrait Image in Foreground Overlapping "SACHIN" */}
         <motion.div
-          className="md:col-span-5 lg:col-span-5 flex justify-center items-end order-1 md:order-2"
+          className="md:col-span-6 lg:col-span-6 flex justify-center items-end order-1 md:order-2"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.1, ease: 'easeOut' }}
         >
           <div className="relative group flex justify-center items-end w-full">
+            {/* 3D Decorative Orbit Ring with 4-Point Star Sparkle anchored to portrait */}
+            <div className="absolute top-[22%] sm:top-[24%] left-1/2 -translate-x-1/2 w-[110%] sm:w-[118%] md:w-[115%] lg:w-[120%] aspect-[2.4/1] pointer-events-none z-0">
+              <HeroOrbitCanvas mousePos={mousePos} />
+            </div>
+
             <CursorMaskReveal
               src="/images/sachin-hero.png"
               alt="Sachin - Aspiring ML Engineer"
-              maskWidth={220}
-              className="w-full max-w-[320px] sm:max-w-[380px] md:max-w-[440px] lg:max-w-[480px] xl:max-w-[510px] aspect-[1002/700]"
+              maskWidth={240}
+              enableHoverReveal={!isDark}
+              sourceRect={{ sx: 448, sy: 516, sw: 490, sh: 932 }}
+              className="relative z-10 w-[76vw] max-w-[300px] sm:max-w-[340px] md:w-full md:max-w-[340px] lg:max-w-[365px] xl:max-w-[390px] aspect-[490/932]"
             />
           </div>
         </motion.div>
 
         {/* Right Column: Vertical Social Links */}
         <motion.div
-          className="md:col-span-3 lg:col-span-3 flex flex-row md:flex-col justify-start md:justify-center items-start md:items-end gap-5 sm:gap-6 order-3 pb-4 md:pb-12"
+          className="md:col-span-2 lg:col-span-2 flex flex-row md:flex-col justify-start md:justify-center items-start md:items-end gap-5 sm:gap-6 order-3 pb-4 md:pb-12"
           initial={{ opacity: 0, x: 30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, ease: 'easeOut' }}

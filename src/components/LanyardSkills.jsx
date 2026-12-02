@@ -526,9 +526,9 @@ export default function LanyardSkills({ skills = [] }) {
       aria-label="Interactive Skills Lanyard Gallery. Use Left and Right arrow keys or buttons to scroll."
     >
       {/* Top Controls Row: Scroll hint + Left/Right Arrow Buttons */}
-      <div className="flex items-center justify-between gap-4 mb-3">
-        <p className="text-xs font-mono uppercase tracking-wider" style={{ color: 'var(--muted)' }}>
-          Click any badge to flip for details · Drag to swing · Use arrows or keypad to scroll
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <p className="text-xs font-mono uppercase tracking-wider leading-relaxed" style={{ color: 'var(--muted)' }}>
+          Click any badge to flip · Drag to swing · Arrows or keypad to scroll
         </p>
 
         <div className="flex items-center gap-2 shrink-0">

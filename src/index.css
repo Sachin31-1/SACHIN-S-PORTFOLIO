@@ -4,14 +4,14 @@
 
 @layer base {
   :root {
-    --cream: #E4E4E7;
+    --cream: #FFFFFF;
     --ink: #09090B;
     --muted: #27272A;
     --subtle: #52525B;
-    --card-border: rgba(9, 9, 11, 0.16);
-    --surface-pill: rgba(9, 9, 11, 0.06);
-    --surface-nav: rgba(228, 228, 231, 0.92);
-    --surface-modal: #E4E4E7;
+    --card-border: rgba(9, 9, 11, 0.14);
+    --surface-pill: rgba(9, 9, 11, 0.05);
+    --surface-nav: rgba(255, 255, 255, 0.92);
+    --surface-modal: #FFFFFF;
     --accent-rust: #B91C1C;
     --accent-amber: #DC2626;
     --accent-crimson: #B91C1C;

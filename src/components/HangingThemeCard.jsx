@@ -50,9 +50,9 @@ export default function HangingThemeCard({
   }, []);
 
   const isMobile = viewportWidth <= 767;
-  const effectiveRopeLength = isMobile ? Math.max(44, ropeLength * 0.72) : ropeLength;
-  const cardWidth = isMobile ? 58 : 72;
-  const cardHeight = isMobile ? 76 : 92;
+  const effectiveRopeLength = isMobile ? Math.max(34, ropeLength * 0.56) : ropeLength;
+  const cardWidth = isMobile ? 52 : 72;
+  const cardHeight = isMobile ? 68 : 92;
 
   const onPointerDown = (e) => {
     if (!cardRef.current) return;

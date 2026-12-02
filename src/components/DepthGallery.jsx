@@ -8,8 +8,9 @@ const FALLBACK_GRADIENTS = [
   'linear-gradient(135deg, #1f1f23 0%, #52525b 100%)',
 ];
 
-function NavButton({ dir, onClick, isDark }) {
+function NavButton({ dir, onClick, isDark, isMobile }) {
   const [hovered, setHovered] = useState(false);
+  const btnSize = isMobile ? 36 : 44;
   return (
     <button
       type="button"
@@ -23,11 +24,11 @@ function NavButton({ dir, onClick, isDark }) {
       style={{
         position: 'absolute',
         top: '50%',
-        marginTop: -22,
+        marginTop: -btnSize / 2,
         zIndex: 25,
-        ...(dir === 'prev' ? { left: 16 } : { right: 16 }),
-        width: 44,
-        height: 44,
+        ...(dir === 'prev' ? { left: isMobile ? 6 : 16 } : { right: isMobile ? 6 : 16 }),
+        width: btnSize,
+        height: btnSize,
         borderRadius: '50%',
         border: isDark ? '1px solid rgba(228,228,231,0.22)' : '1px solid rgba(9,9,11,0.22)',
         background: hovered
@@ -39,7 +40,7 @@ function NavButton({ dir, onClick, isDark }) {
           : 'rgba(9,9,11,0.08)',
         backdropFilter: 'blur(12px)',
         color: isDark ? '#E4E4E7' : '#09090B',
-        fontSize: 22,
+        fontSize: isMobile ? 18 : 22,
         lineHeight: 1,
         cursor: 'pointer',
         display: 'flex',
@@ -502,8 +503,8 @@ export default function DepthGallery({
 
         {showArrows && count > 1 && (
           <>
-            <NavButton dir="prev" onClick={prev} isDark={isDark} />
-            <NavButton dir="next" onClick={next} isDark={isDark} />
+            <NavButton dir="prev" onClick={prev} isDark={isDark} isMobile={isMobile} />
+            <NavButton dir="next" onClick={next} isDark={isDark} isMobile={isMobile} />
           </>
         )}
 

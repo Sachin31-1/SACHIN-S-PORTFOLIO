@@ -61,7 +61,7 @@ export default function AchievementsSection() {
           className="text-preset-h2 text-left"
         />
 
-        <MilestoneScroll milestones={achievements} mediaHeight={360} stepHeight={340} />
+        <MilestoneScroll milestones={achievements} mediaHeight={340} stepHeight={220} />
       </div>
     </section>
   );

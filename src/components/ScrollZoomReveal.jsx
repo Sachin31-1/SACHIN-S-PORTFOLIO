@@ -106,7 +106,7 @@ export default function ScrollZoomReveal({
     <section
       ref={ref}
       aria-label="Portfolio Introduction"
-      style={{ height: '132vh', position: 'relative' }}
+      style={{ height: '122vh', position: 'relative' }}
       className="w-full bg-transparent"
     >
       <motion.div

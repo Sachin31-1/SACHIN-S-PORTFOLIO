@@ -77,7 +77,7 @@ export default function ContactSection() {
 
           {/* Email Action Pill Card */}
           <motion.div
-            className="flex flex-col sm:flex-row items-start sm:items-center gap-3 p-2 sm:p-2.5 rounded-full backdrop-blur-md shadow-xl mb-10 transition-all border w-fit"
+            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 p-2 sm:p-2.5 rounded-2xl sm:rounded-full backdrop-blur-md shadow-xl mb-10 transition-all border w-full sm:w-fit max-w-full"
             style={{
               backgroundColor: 'var(--surface-pill)',
               borderColor: 'var(--card-border)',
@@ -89,16 +89,16 @@ export default function ContactSection() {
           >
             <a
               href="mailto:sachinvs102007@gmail.com"
-              className="px-6 py-3 text-base sm:text-lg font-medium transition-colors flex items-center gap-2 select-all"
+              className="px-4 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-lg font-medium transition-colors flex items-center justify-center sm:justify-start gap-2 select-all break-all sm:break-normal"
               style={{ color: 'var(--ink)' }}
             >
               <span>sachinvs102007@gmail.com</span>
-              <span className="text-xs" style={{ color: 'var(--muted)' }}>↗</span>
+              <span className="text-xs shrink-0" style={{ color: 'var(--muted)' }}>↗</span>
             </a>
 
             <button
               onClick={handleCopy}
-              className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all active:scale-95 cursor-pointer shadow-sm flex items-center gap-1.5 ${
+              className={`w-full sm:w-auto justify-center px-5 py-2.5 rounded-xl sm:rounded-full text-xs sm:text-sm font-bold transition-all active:scale-95 cursor-pointer shadow-sm flex items-center gap-1.5 shrink-0 ${
                 isDark
                   ? 'bg-[#E4E4E7] hover:bg-[#FFFFFF] text-[#050507]'
                   : 'bg-[#09090B] hover:bg-[#18181B] text-[#E4E4E7]'

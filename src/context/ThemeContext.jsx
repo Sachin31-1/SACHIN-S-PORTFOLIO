@@ -1,17 +1,17 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
 const ThemeContext = createContext({
-  theme: 'dark',
-  isDark: true,
+  theme: 'light',
+  isDark: false,
   toggleTheme: () => {},
 });
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined') {
-      return localStorage.getItem('sachin-portfolio-theme-v2') || 'dark';
+      return localStorage.getItem('sachin-portfolio-theme-v3') || 'light';
     }
-    return 'dark';
+    return 'light';
   });
 
   useEffect(() => {
@@ -21,7 +21,7 @@ export function ThemeProvider({ children }) {
     } else {
       root.classList.remove('dark');
     }
-    localStorage.setItem('sachin-portfolio-theme-v2', theme);
+    localStorage.setItem('sachin-portfolio-theme-v3', theme);
   }, [theme]);
 
   const toggleTheme = () => {

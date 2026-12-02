@@ -23,21 +23,21 @@ export default function Navbar() {
       const scrollY = window.scrollY;
       setIsScrolled(scrollY > 20);
 
-      if (scrollY < 400) {
-        setActiveSection('Home');
-      } else if (scrollY < 950) {
-        setActiveSection('About');
-      } else if (scrollY < 1850) {
-        setActiveSection('Projects');
-      } else if (scrollY < 2450) {
-        setActiveSection('Skills');
-      } else if (scrollY < 3050) {
-        setActiveSection('Achievements');
-      } else {
-        setActiveSection('Contact');
+      const triggerY = window.innerHeight * 0.35;
+      let current = 'Home';
+      for (const item of navLinks) {
+        const el = document.querySelector(item.href);
+        if (el) {
+          const top = el.getBoundingClientRect().top;
+          if (top <= triggerY) {
+            current = item.label;
+          }
+        }
       }
+      setActiveSection(current);
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -48,10 +48,10 @@ export default function Navbar() {
         isScrolled
           ? isDark
             ? 'bg-[#050507]/90 border-b border-[#E4E4E7]/12 shadow-sm'
-            : 'bg-[#E4E4E7]/90 border-b border-[#09090B]/12 shadow-sm'
+            : 'bg-[#FFFFFF]/92 border-b border-[#09090B]/10 shadow-sm'
           : isDark
           ? 'bg-[#050507]/50'
-          : 'bg-[#E4E4E7]/50'
+          : 'bg-[#FFFFFF]/65'
       }`}
     >
       <div className="max-w-[1400px] mx-auto flex items-center justify-between">
@@ -69,14 +69,14 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Navigation Pill Center */}
-        <nav className="hidden md:flex items-center gap-1 lg:gap-2">
+        <nav className="hidden md:flex items-center gap-0.5 lg:gap-1.5">
           {navLinks.map((item) => {
             const isActive = activeSection === item.label;
             return (
               <a
                 key={item.label}
                 href={item.href}
-                className={`relative px-4 py-1.5 text-[13px] lg:text-[14px] font-medium transition-all duration-200 rounded-full select-none ${
+                className={`relative px-2.5 lg:px-4 py-1.5 text-[12.5px] lg:text-[14px] font-medium transition-all duration-200 rounded-full select-none whitespace-nowrap ${
                   isActive
                     ? isDark
                       ? 'bg-[#E4E4E7] text-[#050507] font-semibold shadow-sm'

@@ -10,6 +10,8 @@ export default function CursorMaskReveal({
   src,
   alt = '',
   maskWidth = 220,
+  sourceRect = null,
+  enableHoverReveal = true,
   className = '',
 }) {
   const containerRef = useRef(null);
@@ -134,24 +136,35 @@ export default function CursorMaskReveal({
     ctx.clearRect(0, 0, w, h);
 
     const drawContain = (image, filter = 'none') => {
-      const iw = image.naturalWidth || image.width;
-      const ih = image.naturalHeight || image.height;
-      if (!iw || !ih) return;
-      const scale = Math.min(w / iw, h / ih);
-      const dw = iw * scale;
-      const dh = ih * scale;
+      const natW = image.naturalWidth || image.width;
+      const natH = image.naturalHeight || image.height;
+      if (!natW || !natH) return;
+
+      const sx = sourceRect ? sourceRect.sx : 0;
+      const sy = sourceRect ? sourceRect.sy : 0;
+      const sw = sourceRect ? sourceRect.sw : natW;
+      const sh = sourceRect ? sourceRect.sh : natH;
+
+      const scale = Math.min(w / sw, h / sh);
+      const dw = sw * scale;
+      const dh = sh * scale;
       const dx = (w - dw) / 2;
       const dy = h - dh; // Anchor bottom cleanly
       ctx.save();
       ctx.filter = filter;
-      ctx.drawImage(image, 0, 0, iw, ih, dx, dy, dw, dh);
+      ctx.drawImage(image, sx, sy, sw, sh, dx, dy, dw, dh);
       ctx.restore();
     };
 
-    // 1. Draw B/W foreground portrait
-    drawContain(loadedImg, 'grayscale(100%) contrast(1.06)');
+    if (!enableHoverReveal) {
+      // Black/Dark theme: always show full natural color, no hover color change
+      drawContain(loadedImg, 'grayscale(0%) saturate(1.06)');
+      return;
+    }
 
-    // 2. If cursor is inside, punch spotlight hole and reveal full color portrait underneath
+    // Light/White theme: Color foreground + cursor-masked B/W reveal on hover
+    drawContain(loadedImg, 'grayscale(0%) saturate(1.06)');
+
     if (isInside) {
       const cx = maskPos.x * w;
       const cy = maskPos.y * h;
@@ -164,17 +177,17 @@ export default function CursorMaskReveal({
 
       ctx.save();
       ctx.globalCompositeOperation = 'destination-over';
-      drawContain(loadedImg, 'grayscale(0%) saturate(1.1)');
+      drawContain(loadedImg, 'grayscale(100%) contrast(1.08)');
       ctx.restore();
     }
-  }, [loadedImg, maskCanvas, containerSize, maskPos, maskWidth, isInside]);
+  }, [loadedImg, maskCanvas, containerSize, maskPos, maskWidth, isInside, sourceRect, enableHoverReveal]);
 
   return (
     <div
       ref={containerRef}
       role="img"
       aria-label={alt}
-      className={`relative overflow-hidden select-none cursor-crosshair ${className}`}
+      className={`relative overflow-hidden select-none ${enableHoverReveal ? 'cursor-crosshair' : 'cursor-default'} ${className}`}
       style={{ touchAction: 'none' }}
     >
       <canvas
@@ -185,7 +198,7 @@ export default function CursorMaskReveal({
         <img
           src={src}
           alt={alt}
-          className="w-full h-full object-contain grayscale"
+          className="w-full h-full object-contain"
         />
       )}
     </div>

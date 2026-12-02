@@ -24,7 +24,7 @@ export default function StarsGalaxy({
   const mouse = useRef({ x: 0.5, y: 0.5 });
   const starsRef = useRef([]);
 
-  const background = isDark ? '#050507' : '#E4E4E7';
+  const background = isDark ? '#050507' : '#FFFFFF';
   const starColor = isDark ? '#D4D4D8' : '#18181B';
 
   useEffect(() => {

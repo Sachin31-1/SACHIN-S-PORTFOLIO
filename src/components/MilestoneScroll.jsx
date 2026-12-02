@@ -104,12 +104,12 @@ export default function MilestoneScroll({
 
   const stacked = width < 768;
   const mediaH = stacked
-    ? Math.max(190, Math.min(mediaHeight, Math.round(width * 0.62), Math.round(viewport * 0.38)))
+    ? Math.max(190, Math.min(mediaHeight, Math.round(width * 0.6), Math.round(viewport * 0.36)))
     : Math.max(240, Math.min(mediaHeight, viewport - 120));
   const panelH = mediaH + 16;
-  const stickyTop = stacked ? 76 : Math.max(88, Math.round((viewport - panelH) / 2));
+  const stickyTop = stacked ? 72 : Math.max(88, Math.round((viewport - panelH) / 2));
   const stepH = stacked ? Math.round(stepHeight * 0.65) : stepHeight;
-  const columnPad = stacked ? 8 : Math.max(0, Math.round((panelH - stepH) / 2));
+  const columnPad = 0;
   const railGap = stacked ? 16 : width >= 960 ? 44 : 28;
 
   // Scroll reading line
@@ -390,26 +390,26 @@ export default function MilestoneScroll({
         style={{
           position: 'absolute',
           left: 7,
-          top: 0,
-          bottom: 0,
+          top: centerOf(0),
+          height: count > 1 ? Math.max(0, centerOf(count - 1) - centerOf(0)) : 0,
           width: 2,
           pointerEvents: 'none',
-          background: `linear-gradient(180deg, transparent 0%, ${railFaint} 12%, ${railFaint} 88%, transparent 100%)`,
+          backgroundColor: railFaint,
         }}
       />
 
       <motion.div
         aria-hidden="true"
         initial={false}
-        animate={{ height: centerOf(active) }}
+        animate={{ height: Math.max(0, centerOf(active) - centerOf(0)) }}
         transition={DEFAULT_TRANSITION}
         style={{
           position: 'absolute',
           left: 7,
-          top: 0,
+          top: centerOf(0),
           width: 2,
           pointerEvents: 'none',
-          background: `linear-gradient(180deg, transparent 0%, ${railStrong} 100%)`,
+          backgroundColor: railStrong,
         }}
       />
 
@@ -434,11 +434,17 @@ export default function MilestoneScroll({
               aria-current={on ? 'step' : undefined}
               onClick={() => setActive(i)}
               style={{
-                minHeight: stepH,
+                minHeight: i === count - 1 ? 'auto' : stepH,
                 display: 'flex',
                 alignItems: 'center',
                 margin: 0,
-                padding: stacked ? '20px 0' : 0,
+                padding: stacked
+                  ? i === count - 1
+                    ? '16px 0 8px'
+                    : '16px 0'
+                  : i === count - 1
+                  ? '24px 0 8px'
+                  : '16px 0',
                 cursor: 'pointer',
               }}
             >
